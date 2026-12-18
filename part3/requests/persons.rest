@@ -1,0 +1,40 @@
+### All persons (3.1, 3.13)
+GET http://localhost:3001/api/persons
+
+###
+### Info page (3.2, 3.18)
+GET http://localhost:3001/info
+
+###
+### Add a person (3.5, 3.14)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Arto Hellas",
+  "number": "040-123456"
+}
+
+###
+### Invalid person: name too short / bad number (3.19, 3.20)
+POST http://localhost:3001/api/persons
+Content-Type: application/json
+
+{
+  "name": "Al",
+  "number": "12345"
+}
+
+###
+### Update a number (3.17) - replace the id with a real one
+PUT http://localhost:3001/api/persons/REPLACE_WITH_ID
+Content-Type: application/json
+
+{
+  "name": "Arto Hellas",
+  "number": "045-1234567"
+}
+
+###
+### Delete a person (3.4, 3.15) - replace the id with a real one
+DELETE http://localhost:3001/api/persons/REPLACE_WITH_ID

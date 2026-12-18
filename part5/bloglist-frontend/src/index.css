@@ -1,0 +1,6 @@
+body { font-family: sans-serif; margin: 1em; }
+.notification { background: lightgrey; font-size: 20px; border-style: solid; border-radius: 5px; padding: 10px; margin-bottom: 10px; }
+.notification.success { color: green; }
+.notification.error { color: red; }
+.blog { padding: 10px 2px; border: solid; border-width: 1px; margin-bottom: 5px; }
+label { display: block; margin: 4px 0; }

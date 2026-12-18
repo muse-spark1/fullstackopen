@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:3003
+
+### Create a user (4.15)
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "username": "root",
+  "name": "Superuser",
+  "password": "sekret"
+}
+
+###
+### Log in (4.18) - copy the token into @token below
+POST {{baseUrl}}/api/login
+Content-Type: application/json
+
+{
+  "username": "root",
+  "password": "sekret"
+}
+
+###
+@token = REPLACE_WITH_TOKEN_FROM_LOGIN
+
+### All blogs, creator populated (4.1, 4.17) - no token needed
+GET {{baseUrl}}/api/blogs
+
+###
+### All users, blogs populated (4.15, 4.17)
+GET {{baseUrl}}/api/users
+
+###
+### Add a blog (4.19) - token required
+POST {{baseUrl}}/api/blogs
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "title": "Go To Statement Considered Harmful",
+  "author": "Edsger W. Dijkstra",
+  "url": "http://www.u.arizona.edu/~rubinson/copyright_violations/Go_To_Considered_Harmful.html",
+  "likes": 5
+}
+
+###
+### Delete a blog (4.21) - only the creator, replace the id
+DELETE {{baseUrl}}/api/blogs/REPLACE_WITH_ID
+Authorization: Bearer {{token}}
